@@ -978,7 +978,7 @@
               "helpUri": "https://www.glog.ai/",
               "help": {
                 "text": "",
-                "markdown": "## Vulnerability Description\n\nThe application uses java.util.Random to select a secret from a static array. This class implements a 48-bit linear congruential generator (LCG), which is cryptographically weak. Although the selection comes from a predefined set (SECRETS), using a predictable RNG for security-critical operations is a dangerous practice. An attacker who observes a few outputs can predict future values, effectively allowing them to bypass security controls or impersonate users.\n\nThis vulnerability falls under CWE-338 (Use of Cryptographically Weak PRNG) and CWE-330 (Use of Insufficiently Random Values). Even when selecting from a finite list, if the selection mechanism itself is predictable or if the list is dynamic, the randomness must be cryptographically secure to prevent state recovery or prediction attacks.\n\nTo remediate this, you must replace java.util.Random with java.security.SecureRandom. This class uses a cryptographically strong pseudo-random number generator (CSPRNG), typically seeded from entropy sources provided by the underlying OS. This ensures that the selection of secrets is unpredictable and resistant to statistical attacks.\n\n## Recommended Code Fix\n\n~~~java\nimport java.security.SecureRandom;\n\n// ... existing class definition ...\n\n// Replace the existing method or block containing the vulnerability.\n// It is best practice to use a single static instance of SecureRandom\n// to avoid re-seeding overhead and to ensure proper entropy accumulation.\n\nprivate static final SecureRandom secureRandom = new SecureRandom();\n\n// In the method where the secret is generated:\npublic String generateSecret() {\n    // Use SecureRandom instead of Random\n    int index = secureRandom.nextInt(SECRETS.length);\n    String secret = SECRETS[index];\n    return secret;\n}\n~~~\n\n## Dependencies Required by the Fix\n\n~~~java\nNone (standard library only)\n~~~\n\n## Additional Mitigation Advice\n\nAlways use java.security.SecureRandom for generating security-sensitive values such as session IDs, tokens, passwords, salts, and cryptographic keys. Do not use java.util.Random or Math.random() for these purposes. Ensure that SecureRandom instances are reused rather than instantiated repeatedly to maintain high-quality entropy and performance. Consider using the system provider (default) or a specific strong provider like SHA1PRNG if required by your environment, but the default SecureRandom is sufficient for most applications.\n\n## References\n\n- [CWE-338: Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)](https://cwe.mitre.org/data/definitions/338.html)\n- [CWE-330: Use of Insufficiently Random Values](https://cwe.mitre.org/data/definitions/330.html)\n- [OWASP Code Review Guide - Cryptography](https://owasp.org/www-project-code-review-guide/)\n- [Java Documentation: java.security.SecureRandom](https://docs.oracle.com/javase/8/docs/api/java/security/SecureRandom.html)\n\n## Standalone Example (not your code)\n\n_A self-contained program written to illustrate this weakness, not taken from your project. Depending on the finding it may reproduce the vulnerable pattern, show the fix, or both; apply the Recommended Code Fix above to your code._\n\n```java\nimport java.util.Random;\n\npublic class WeakPRNGExample {\n    private static final String[] SECRETS = {\n        \"secret1\", \"secret2\", \"secret3\", \"secret4\", \"secret5\"\n    };\n\n    public static void main(String[] args) {\n        System.out.println(\"Generating a secret using weak PRNG...\");\n        String secret = generateSecret();\n        System.out.println(\"Selected secret: \" + secret);\n    }\n\n    public static String generateSecret() {\n        // Vulnerable sink: Using java.util.Random for security-critical operation\n        Random random = new Random();\n        String secret = SECRETS[random.nextInt(SECRETS.length)];\n        return secret;\n    }\n}\n```\n\n```xml\n<dependency>\n    <groupId>com.example</groupId>\n    <artifactId>weak-prng-demo</artifactId>\n    <version>1.0.0</version>\n</dependency>\n```"
+                "markdown": "## Vulnerability Description\n\nUsing a standard non-cryptographic pseudo-random number generator (such as java.util.Random) for security-sensitive values like tokens, keys, or OTPs is a critical vulnerability. These generators use deterministic algorithms that produce predictable sequences if the internal state or seed can be inferred, allowing attackers to guess future values or reverse-engineer past ones.\n\nIn the context of generating secrets for user sessions, password resets, or API keys, predictability allows attackers to impersonate users, bypass authentication, or escalate privileges. Standard PRNGs are optimized for speed and statistical uniformity in non-security contexts (like simulations or games), not for cryptographic unpredictability.\n\nTo mitigate this, all security-sensitive random value generation must be performed using a cryptographically secure pseudo-random number generator (CSPRNG). In Java, java.security.SecureRandom provides the necessary entropy and blocking/non-blocking mechanisms to ensure that generated values are statistically unpredictable and resistant to prediction attacks.\n\n## Recommended Code Fix\n\n~~~java\nimport java.security.SecureRandom;\n\npublic class SecureRandomFactory {\n    private static final SecureRandom SECURE_RANDOM = new SecureRandom();\n\n    public String getSecureSecret(String[] secrets) {\n        if (secrets == null || secrets.length == 0) {\n            throw new IllegalArgumentException(\"Secrets array must not be null or empty\");\n        }\n        int index = SECURE_RANDOM.nextInt(secrets.length);\n        return secrets[index];\n    }\n}\n~~~\n\n## Dependencies Required by the Fix\n\n~~~java\nNone (standard library only)\n~~~\n\n## Additional Mitigation Advice\n\nReplace all instances of java.util.Random used for generating secrets, tokens, or keys with java.security.SecureRandom. Ensure that the SecureRandom instance is initialized properly and, if performance is a concern in high-throughput systems, consider using ThreadLocalRandom only for non-security-related tasks while keeping SecureRandom for all security contexts.\n\n## References\n\n- [CWE-330: Use of Insufficiently Random Values](https://cwe.mitre.org/data/definitions/330.html)\n- [Oracle Java: SecureRandom API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/SecureRandom.html)\n\n## Standalone Example (not your code)\n\n_A self-contained program written to illustrate this weakness, not taken from your project. Depending on the finding it may reproduce the vulnerable pattern, show the fix, or both; apply the Recommended Code Fix above to your code._\n\n```java\nimport java.util.Random;\n\npublic class WeakPRNGExample {\n    private static final String[] SECRETS = {\n        \"secret1\", \"secret2\", \"secret3\", \"secret4\", \"secret5\"\n    };\n\n    public static void main(String[] args) {\n        System.out.println(\"Generating a secret using weak PRNG...\");\n        String secret = generateSecret();\n        System.out.println(\"Selected secret: \" + secret);\n    }\n\n    public static String generateSecret() {\n        // Vulnerable sink: Using java.util.Random for security-critical operation\n        Random random = new Random();\n        String secret = SECRETS[random.nextInt(SECRETS.length)];\n        return secret;\n    }\n}\n```\n\n```xml\n<dependency>\n    <groupId>com.example</groupId>\n    <artifactId>weak-prng-demo</artifactId>\n    <version>1.0.0</version>\n</dependency>\n```"
               },
               "properties": {
                 "cwe": [
@@ -1695,7 +1695,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file robot/goat.robot at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file robot/goat.robot at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -1717,11 +1717,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -2005,7 +2005,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/Assignment7.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "generic-api-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/Assignment7.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -2027,11 +2027,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -2161,7 +2161,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "private-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "private-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -2183,11 +2183,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "private-key"
@@ -2198,7 +2198,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "private-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "private-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -2220,11 +2220,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "private-key"
@@ -2861,7 +2861,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "generic-api-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -2883,11 +2883,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -2898,7 +2898,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "generic-api-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -2920,11 +2920,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -4263,7 +4263,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4285,11 +4285,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4300,7 +4300,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4322,11 +4322,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4337,7 +4337,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4359,11 +4359,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4374,7 +4374,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries_assignment.adoc at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries_assignment.adoc at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4396,11 +4396,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4411,7 +4411,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_refresh.adoc at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "generic-api-key has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_refresh.adoc at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4433,11 +4433,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -4448,7 +4448,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_signing_solution.adoc at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_signing_solution.adoc at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4470,11 +4470,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4485,7 +4485,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/html/JWT.html at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/html/JWT.html at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4507,11 +4507,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4522,7 +4522,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/html/JWT.html at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/html/JWT.html at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4544,11 +4544,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4559,7 +4559,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/images/logs.txt at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/images/logs.txt at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4581,11 +4581,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4596,7 +4596,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file src/main/resources/lessons/jwt/js/jwt-refresh.js at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "generic-api-key has detected secret for file src/main/resources/lessons/jwt/js/jwt-refresh.js at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4618,11 +4618,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -4633,7 +4633,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4655,11 +4655,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4670,7 +4670,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4692,11 +4692,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4707,7 +4707,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4729,11 +4729,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4744,7 +4744,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpointTest.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpointTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4766,11 +4766,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4781,7 +4781,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpointTest.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "generic-api-key has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpointTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4803,11 +4803,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -4818,7 +4818,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4840,11 +4840,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4855,7 +4855,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4877,11 +4877,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4892,7 +4892,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java at commit 76a27025286e663c39d42ba0ffd827d03336bb55."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
           },
           "locations": [
             {
@@ -4914,11 +4914,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T20:44:54Z",
-            "commitMessage": "Add glog-security-scan workflow (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)",
-            "author": "glog-bot",
-            "commitSha": "76a27025286e663c39d42ba0ffd827d03336bb55",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-09T21:16:58Z",
+            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "jwt"

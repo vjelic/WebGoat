@@ -52,7 +52,7 @@ public class BypassRestrictionsFieldRestrictions extends AssignmentEndpoint {
     if (shortInput.length() <= 5) {
       return failed(this).build();
     }
-    if ("change".equals(readOnlyInput)) {
+    if (readOnlyInput.trim().isEmpty() || "change".equals(readOnlyInput)) {
       return failed(this).build();
     }
     return success(this).build();

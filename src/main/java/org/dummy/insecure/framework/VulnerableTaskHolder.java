@@ -58,11 +58,12 @@ public class VulnerableTaskHolder implements Serializable {
     }
 
     // condition is here to prevent you from destroying the goat altogether
-    if ((taskAction.startsWith("sleep") || taskAction.startsWith("ping"))
-        && taskAction.length() < 22) {
+    if ((taskAction.startsWith("sleep ") || taskAction.startsWith("ping "))
+        && taskAction.length() < 22
+        && taskAction.matches("[A-Za-z0-9 ./_-]+")) {
       log.info("about to execute: {}", taskAction);
       try {
-        Process p = Runtime.getRuntime().exec(taskAction);
+        Process p = Runtime.getRuntime().exec(taskAction.trim().split("\\s+"));
         BufferedReader in = new BufferedReader(new InputStreamReader(p.getInputStream()));
         String line = null;
         while ((line = in.readLine()) != null) {

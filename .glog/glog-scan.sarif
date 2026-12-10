@@ -1695,7 +1695,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file robot/goat.robot at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file robot/goat.robot at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -1717,11 +1717,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -2005,7 +2005,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/Assignment7.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "generic-api-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/Assignment7.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -2027,11 +2027,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -2161,7 +2161,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "private-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "private-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -2183,11 +2183,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "private-key"
@@ -2198,7 +2198,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "private-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "private-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -2220,11 +2220,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "private-key"
@@ -2861,7 +2861,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "generic-api-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -2883,11 +2883,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -2898,7 +2898,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "generic-api-key has detected secret for file src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -2920,11 +2920,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -4263,7 +4263,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4285,11 +4285,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4300,7 +4300,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4322,11 +4322,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4337,7 +4337,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries.adoc at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4359,11 +4359,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4374,7 +4374,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries_assignment.adoc at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_libraries_assignment.adoc at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4396,11 +4396,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4411,7 +4411,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_refresh.adoc at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "generic-api-key has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_refresh.adoc at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4433,11 +4433,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -4448,7 +4448,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_signing_solution.adoc at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/documentation/JWT_signing_solution.adoc at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4470,11 +4470,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4485,7 +4485,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/html/JWT.html at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/html/JWT.html at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4507,11 +4507,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4522,7 +4522,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/html/JWT.html at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/html/JWT.html at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4544,11 +4544,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4559,7 +4559,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/images/logs.txt at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/main/resources/lessons/jwt/images/logs.txt at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4581,11 +4581,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4596,7 +4596,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file src/main/resources/lessons/jwt/js/jwt-refresh.js at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "generic-api-key has detected secret for file src/main/resources/lessons/jwt/js/jwt-refresh.js at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4618,11 +4618,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -4633,7 +4633,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4655,11 +4655,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4670,7 +4670,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4692,11 +4692,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4707,7 +4707,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4729,11 +4729,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4744,7 +4744,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpointTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpointTest.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4766,11 +4766,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4781,7 +4781,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpointTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "generic-api-key has detected secret for file src/test/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpointTest.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4803,11 +4803,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -4818,7 +4818,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4840,11 +4840,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4855,7 +4855,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4877,11 +4877,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
@@ -4892,7 +4892,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java at commit b24758e2590f43a2a416c38da8d644286a2889ec."
+            "text": "jwt has detected secret for file src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java at commit 9ebe87efdef1a00dd1808c527ba6f81386ccabdf."
           },
           "locations": [
             {
@@ -4914,11 +4914,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:16:58Z",
-            "commitMessage": "[2026-12-09 21:16:58] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "b24758e2590f43a2a416c38da8d644286a2889ec",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:16Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "9ebe87efdef1a00dd1808c527ba6f81386ccabdf",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "jwt"
